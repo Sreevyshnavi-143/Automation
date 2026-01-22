@@ -1,0 +1,36 @@
+// check boxes
+package com.automated;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class CheckboxHandling {
+	 public static void main(String[] args) {
+	        WebDriver driver = new ChromeDriver();
+	        driver.manage().window().maximize();
+	        driver.get("https://the-internet.herokuapp.com/checkboxes");
+	        List<WebElement> checkboxes = driver.findElements(By.cssSelector("input[type='checkbox']"));
+
+	        int alreadySelected = 0;
+	        int newlySelected = 0;
+	        for (WebElement checkbox : checkboxes) {
+	            if (checkbox.isSelected()) {
+	                alreadySelected++;
+	            } else {
+	                checkbox.click();
+	                newlySelected++;
+	            }
+	        }
+	        System.out.println("Total checkboxes found: " + checkboxes.size());
+	        System.out.println("Already selected checkboxes: " + alreadySelected);
+	        System.out.println("Newly selected checkboxes: " + newlySelected);
+	    }
+	}
+
+
+// alert and prompt and commit
+

@@ -1,0 +1,78 @@
+//GOOGLE SEARCH BOX
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Google {
+	public static void main(String[] args) throws InterruptedException {
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        driver.get("https://www.google.com");
+
+        driver.findElement(By.name("q")).sendKeys("Selenium WebDriver");
+
+        Thread.sleep(2000);
+        driver.findElement(By.name("btnK")).click();
+
+        Thread.sleep(3000);
+
+        
+        
+        }
+
+   
+    }
+
+
+//program 2
+
+
+package com.automated;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Login {
+
+	public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://practicetestautomation.com/practice-test-login/");
+        driver.findElement(By.id("username")).sendKeys("student");
+        driver.findElement(By.name("password")).sendKeys("Password123");
+        driver.findElement(By.className("btn")).click();
+        
+    
+    }
+}
+
+
+// program 3
+
+
+package com.automated;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Loginused {
+	  public static void main(String[] args) {
+
+	        WebDriver driver = new ChromeDriver();
+	        driver.manage().window().maximize();
+	        driver.get("https://practicetestautomation.com/practice-test-login/");
+	        driver.findElement(By.cssSelector("#username")).sendKeys("student");
+	        driver.findElement(By.cssSelector("input[name='password']")).sendKeys("Password123");
+	        driver.findElement(By.cssSelector(".btn")).click();
+
+	  }
+}

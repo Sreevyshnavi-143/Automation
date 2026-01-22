@@ -1,0 +1,71 @@
+// program 1
+
+package com.automated;
+
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Lab {
+	public static void main(String[] args) throws InterruptedException {
+
+        
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.bing.com/");
+        
+        driver.navigate().to("https://www.wikipedia.org");
+        
+        driver.navigate().back();
+        
+        driver.navigate().forward();
+        driver.navigate().refresh();
+        Dimension d = new Dimension(800, 600);
+        driver.manage().window().setSize(d);
+         Thread.sleep(3000);
+          driver.quit();
+       
+    }
+
+}
+
+
+
+// program 2
+
+
+package com.automated;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+		public class StaringEnd
+		{
+			    public static void main(String[] args) {
+
+			        
+			        WebDriver driver = new ChromeDriver();
+			        driver.manage().window().maximize();
+
+			        driver.get("https://en.wikipedia.org/w/index.php?title=Special:UserLogin");
+
+			        //^ starts with
+			        WebElement username = driver.findElement(
+			                By.cssSelector("input[name^='wpName']"));
+			        username.sendKeys("your_username");
+
+			        //* contains
+			        WebElement password = driver.findElement(
+			                By.cssSelector("input[name*='Password']"));
+			        password.sendKeys("your_password");
+
+			        //$ ends with
+			        WebElement loginButton = driver.findElement(
+			                By.cssSelector("button[name$='attempt']"));
+			        loginButton.click();
+
+			       
+			    }
+			}
